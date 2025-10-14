@@ -1,0 +1,111 @@
+<mvc:View
+    controllerName="sap.employeeapp.controller.Employee.EmployeeProject"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true">
+
+    <Page id="projectPage"  >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Split into Two Sections -->
+            <HBox fitContainer="true" alignItems="Start" class="responsive-project" justifyContent="SpaceBetween">
+
+                    <!-- LEFT SIDE -->
+                    <VBox width="65%" class="sapUiSmallMarginEnd">
+
+                        <!-- Employee Project List -->
+                        <Panel headerText="Employee Project List" expandable="false">
+                            <Table items="{Project>/Projects}" class="project-table">
+                                <columns>
+                                    <Column><Text text="Employee"/></Column>
+                                    <Column><Text text="Project"/></Column>
+                                    <Column><Text text="Team"/></Column>
+                                    <Column><Text text="Project Manager"/></Column>
+                                    <Column><Text text="Deadline"/></Column>
+                                     <Column><Text text="Status"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{Project>EmployeeName}"/>
+                                            <Text text="{Project>project}"/>
+                                            <Text text="{Project>team}"/>
+                                            <Text text="{Project>manager}"/>
+                                            <Text text="{Project>deadline}"/>
+                                             <ObjectStatus
+                                               text="{Project>status}"
+                                                state="{path: 'Project>status', formatter: '.formatter.statusColor'}"
+                                                class="{path: 'Project>status', formatter: '.formatter.statusClass'}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </Panel>
+
+                        <!-- Leave Tracker AI Project Info -->
+                        <Panel headerText="Leave Tracker AI" expandable="false" >
+                            <VBox class="sapUiSmallMargin">
+                               <Title text="Project Description"/>
+                               <VBox class="sapUiSmallMargin Description">
+                                
+                                <Text  text="Description:{Project>/Projects/0/info}"/>
+                                <Text text="Customer:{Project>/Projects/0/customer}"/>
+                                <Text text="Project Manager:{Project>/Projects/0/manager}"/>
+                                <Text text="Team:{Project>/Projects/0/team}"/> 
+                                 <!-- <Table items="{Project>/Projects}" class="responsive-table">
+                                <columns>
+                                    <Column><Text text="Description"/></Column>
+                                    <Column><Text text="Customer"/></Column>
+                                    <Column><Text text="Team"/></Column>
+                                    <Column><Text text="Project Manager"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{Project>info}"/>
+                                            <Text text="{Project>customer}"/>
+                                            <Text text="{Project>team}"/>
+                                            <Text text="{Project>manager}"/>
+                                            </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table> -->
+                            </VBox>
+                                <Toolbar>
+                                    <Title text="Team Members"/>
+                                </Toolbar>
+                                <List items="{Project>/Team}" class="Team-list" >
+                                    <StandardListItem title="{Project>EmployeeName}"  icon="sap-icon://employee"/>
+                                </List>
+                            </VBox>
+                        </Panel>
+
+                    </VBox>
+
+                    <!-- RIGHT SIDE -->
+                    <VBox width="35%" class="sapUiSmallMarginBegin">
+
+                        <!-- Upcoming Deadline Card -->
+                        <Panel headerText="Upcoming Deadline" class="sapUiContentPadding" expandable="false">
+                            <VBox alignItems="Center" justifyContent="Center" class="deadline-card" height="200px">
+                                <Text text="{Project>/Projects/0/project}"/>
+                                 <Text text="{Project>/Projects/0/deadline}"/>
+                            </VBox>
+                        </Panel>
+
+                        <!-- Project Status Chart -->
+                        <Panel headerText="Project Status" class="sapUiContentPadding" expandable="false">
+                              <VBox class="sapUiSmallMargin" id="statusChartBox">
+                              <core:HTML id="statusChart" content="&lt;div id='statusChartDiv' style='height:200px;width:300px;'&gt;&lt;/div&gt;" />
+                </VBox>
+                        </Panel>
+
+                    </VBox>
+
+            </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

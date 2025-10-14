@@ -1,0 +1,30 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+    
+    <Dialog
+        id="leaveBalanceDialog"
+        title="Set Leave Balance"
+        class="sapUiContentPadding">
+
+        <VBox>
+            <Label text="Annual Leave" />
+            <Input id="annualLeaveInput" type="Number" value="12" />
+
+            <Label text="Sick Leave" />
+            <Input id="sickLeaveInput" type="Number" value="6" />
+
+            <Label text="Casual Leave" />
+            <Input id="casualLeaveInput" type="Number" value="3" />
+        </VBox>
+
+        <beginButton>
+            <Button text="Save" press=".onSaveLeaveBalance" />
+        </beginButton>
+        <endButton>
+        <Button text="cancel" press="onLeaveClose" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
+

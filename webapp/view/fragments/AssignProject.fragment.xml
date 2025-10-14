@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<Dialog id="assignDialog" title="Assign New Project" stretch="false">
+    <VBox class="sapUiSmallMargin">
+        <Label text="Team Name"/>
+        <Input  value="{Team>/selectedTeam/team}" editable="false"/>
+        <Label text="Current Project"/>
+        <TextArea value="{= ${Team>/selectedTeam/currentProjects}.join(', ')}" editable="true" rows="2"/>
+        <Label text="Pending Project"/>
+        <TextArea value="{= ${Team>/selectedTeam/pendingProjects}.join(', ')}" editable="true" rows="2"/>
+        <Label text="Completed Project"/>
+      <TextArea value="{= ${Team>/selectedTeam/completedProjects}.join(', ')}" editable="true" rows="2"/>
+        <Label text="Next Deliverable" />
+      <DatePicker id="deliverableDate" displayFormat="long" valueFormat="yyyy-MM-dd" />
+      <Label text="Assign to" />
+      <Select id="statusSelect">
+        <items>
+          <core:Item key="currentProjects" text="Current" />
+          <core:Item key="pendingProjects" text="Pending" />
+          <core:Item key="completedProjects" text="Completed" />
+        </items>
+      </Select>
+    </VBox>
+    <beginButton>
+        <Button text="Assign" press=".onConfirmAssignProject"/>
+      </beginButton>
+      <endButton>
+        <Button text="Cancel" press=".onCloseDialog"/>
+      </endButton>
+
+</Dialog>
+
+</core:FragmentDefinition>

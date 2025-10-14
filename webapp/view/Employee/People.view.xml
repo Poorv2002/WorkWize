@@ -1,0 +1,81 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Employee.People"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+<Page>
+  <VBox class="EmpTable">
+    <!-- First row: Title -->
+    <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom">
+      <Title text="Employee List" level="H6" class="employee-title"/>
+    </HBox>
+
+    <!-- Second row: Filters + Search -->
+    <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom" wrap="Wrap">
+      <!-- Left side: Filters -->
+      <HBox alignItems="Center">
+        <Select id="_branchFilter" change="onFilterChange" selectedKey="All" 
+                items="{ path: 'Employee>/branches' }">
+          <core:Item key="{Employee>branch}" text="{Employee>branch}" />
+        </Select>
+
+        <Select id="_divisionFilter" change="onFilterChange" selectedKey="All" 
+                items="{ path: 'Employee>/teams' }" 
+                class="sapUiSmallMarginBegin">
+          <core:Item key="{Employee>team}" text="{Employee>team}" />
+        </Select>
+      </HBox>
+
+      <!-- Right side: SearchField -->
+      <SearchField id="_searchField"
+                   class="sapUiSmallMarginEnd"
+                   placeholder="Search by name..."
+                   liveChange="onFilterChange"
+                   width="250px"/>
+    </HBox>
+
+    <!-- Table -->
+    
+    <Table
+      id="_myTable"
+      noDataText="No matching employee found"
+      items="{Employee>/FilteredEmployees}"
+      mode="None"
+      inset="false"
+      class="peopleTable responsive-table">
+      <columns>
+        <Column><Text text="ID" /></Column>
+        <Column><Text text="Name" /></Column>
+        <Column><Text text="Branch" /></Column>
+        <Column><Text text="Role" /></Column>
+        <Column><Text text="Team" /></Column>
+        <Column><Text text="Contract type" /></Column>
+        <Column><Text text="PhoneNo" /></Column>
+        <Column><Text text="Status" /></Column>
+      </columns>
+      <items>
+        <ColumnListItem class="tableCells">
+          <cells>
+            <Text text="{Employee>id}" />
+            <Text text="{Employee>name}" />
+            <Text text="{Employee>branch}" />
+            <Text text="{Employee>role}" />
+            <Text text="{Employee>team}" />
+            <Text text="{Employee>contract}" />
+            <Text text="{Employee>phoneNumber}" />
+            <ObjectStatus
+              text="{Employee>status}"
+              state="{path: 'Employee>status', formatter: '.formatter.loadStatus'}"/>
+            <Button text="Delete" press="onDeletePress">
+              <customData>
+                <core:CustomData key="empId" value="{Employee>id}" writeToDom="false"/>
+              </customData>
+            </Button>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+  </Page>
+</mvc:View>

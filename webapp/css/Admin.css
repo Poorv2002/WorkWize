@@ -1,0 +1,303 @@
+/* Leave Approval table and customer project table */
+.leaveApproval ,.whiteTable,.timesheet{
+     background: #fff !important;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  margin-top: 3rem;
+  margin-left:1rem;
+  padding: 1rem;
+  flex: 1;
+  border-left: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.title{
+    margin-top:1rem;
+    font-size:larger;
+    margin-left:1rem;
+     margin-top: 2rem;
+}
+.leaveCard{
+  background: #fff !important;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  margin-top: 3rem;
+  margin-left:1rem;
+  padding: 1rem;
+  flex: 1;
+  border-left: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.reportsec{
+    width:100%;
+
+}
+/* Admin Settings */
+
+/* Center the form in the page */
+.profileFormContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* align top but centered horizontally */
+  min-height: 100vh !important;
+  padding: 2rem;
+  background: #f4f6f8; /* light gray background */
+}
+
+/* Card wrapper for the form */
+.profileFormCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  width: 100%;
+  height:70% !important;
+  max-width: 900px; /* restrict width */
+  padding: 2rem;
+}
+
+/* Avatar styling */
+.profileAvatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.profileAvatar .sapFAvatar {
+  border: 3px solid #1976d2; /* SAP blue border */
+  border-radius: 50%;
+  padding: 4px;
+}
+
+/* Headings inside panel */
+.profileFormCard .sapMPanelHdr {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Inputs and labels spacing */
+.profileFormCard .sapMLabel {
+  margin-top: 0.75rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.profileFormCard .sapMInputBase {
+  margin-top: 0.25rem;
+}
+
+/* Footer buttons */
+.profileFormActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+/* === Dashboard Header === */
+.title {
+  font-size: 2rem !important;
+  font-weight: bold !important;
+  color: #2c3e50 !important;
+  margin-bottom: 1.5rem !important;
+  text-align: center;
+}
+
+/* === Cards === */
+.mainCard {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-evenly;
+}
+
+.leaveCard {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 0.8rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 180px;
+}
+
+.leaveCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* === Charts === */
+.chartFrame {
+  width: 400px !important;
+  height: 200px !important;
+  border-radius: 12px;
+  background: #fdfdfd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 1rem;
+}
+/* === Section Titles === */
+.sectionTitle {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.8rem !important;
+  color: #34495e !important;
+  margin-left:2rem;
+}
+
+/* === Tables === */
+
+.styledTable {
+    background: #fff !important;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  margin-top: 3rem;
+  /* margin-left:1rem; */
+  margin-left: 2rem;
+  padding: 1rem;
+  flex: 1;
+  gap:1rem;
+  border-left: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.secondTab{
+  margin-left: 2rem;
+  margin-right: 0;
+}
+
+
+.styledTable .sapMListTblCell {
+  padding: 0.5rem !important;
+}
+
+/* === Footer === */
+.footerBar {
+  color: #ecf0f1 !important;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+.footerBar .sapMBarMiddle,
+.footerBar .sapMBarRight {
+  color: #ecf0f1 !important;
+}
+
+
+/* login */
+/* Background */
+.sapMPage {
+  background: linear-gradient(135deg, #f9fafb, #e5e7eb);
+}
+
+/* Center container */
+.loginFormContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh !important;
+}
+
+/* Card */
+.loginBox {
+  background: #fff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 380px !important;
+  /* height: 500px !important; */
+  min-height: 450px; /* ensure it’s not too small */
+  height: auto;     
+}
+
+/* Title */
+.loginTitle {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+/* Labels */
+.sapMLabel {
+  margin: 1rem 0 0.3rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Inputs */
+/* .sapMInputBase {
+  border: 1px solid #ccc !important;
+  border-radius: 8px !important;
+  padding: 0.6rem !important;
+  font-size: 0.95rem;
+}
+
+.sapMInputBase:focus-within {
+  border-color: #0070f3 !important;
+  box-shadow: 0 0 5px rgba(0, 112, 243, 0.3) !important;
+} */
+
+/* Autofill fix */
+/* input:-webkit-autofill {
+  box-shadow: 0 0 0px 1000px #fff inset !important;
+  -webkit-text-fill-color: #000 !important;
+  border-radius: 8px;
+} */
+
+
+.loginBtn{
+   margin-top: 25% !important;
+   width: 100% ;
+}
+
+@media screen and (max-width:700px){
+    .leaveApproval ,.whiteTable,.timesheet{
+        display:block;
+        overflow-x:auto !important;
+        margin-top:5rem;
+        -webkit-overflow-scrolling:touch;
+    }
+    .leaveApproval>table,.whiteTable>table{
+         width: max-content;
+         /* makes inner table keep full width */
+         min-width: 600px;
+          /* force scroll if content wider */
+    }
+   .mainCard {
+        display: flex;
+        flex-wrap: wrap; /* allow wrapping */
+        justify-content: center;
+        gap: 1rem; /* space between cards */
+    }
+      .leaveCard {
+        flex: 1 1 calc(50% - 2rem); /* two cards per row */
+        max-width: 100%; /* prevent cards from stretching too wide */
+        margin: 0.5rem; 
+    }
+    .loginBox{
+      width: 100% !important;
+      max-width: 400px !important;
+      /* max-height: 500px; */
+    }
+    /* Dashboard charts  */
+    .mainFrame{
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       gap: 2;
+       width: 100% !important;
+    }
+    .main{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    }
+    /* .styledTable{
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    } */
+    .sectionTitle{
+      margin-left: 2rem;
+    }
+}

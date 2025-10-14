@@ -1,0 +1,317 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "sap.employeeapp",
+        "type": "application",
+        "title": "Employee Dashboard",
+        "description": "This is a SAP UI5 based employee dashboard app",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.18.2",
+            "toolsId": "8c63a6a6-9d6e-4075-b05e-853a73efd16b"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {},
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "sap.employeeapp.view.App",
+            "type": "XML",
+            "id": "app"
+        },
+        	"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				},
+                {
+                      "uri": "css/Employee.css"
+                  },
+                {
+                      "uri": "css/Admin.css"
+                }
+			]
+		},
+        "componentPreload": "off",
+        "async": true,
+        "dependencies": {
+            "minUI5Version": "1.96.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.tnt": {},
+                "sap.viz": {}
+            }
+        },
+        "handleValidation": true,
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "sap.employeeapp.view",
+                 "controlId": "app",
+                 "controlAggregation": "pages"
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "login",
+                    "target": "login"
+                    
+                },
+                {
+                    "pattern": "main",
+                    "name": "main",
+                    "target": "main"
+                },
+                {
+                    "pattern": "admin-dashboard",
+                    "name": "Dashboard",
+                    "target": "adminDashboard"
+                },
+                  {
+                    "pattern": "employee-details",
+                    "name": "EmployeeManagement",
+                    "target": "employeeStatus"
+                },
+                       {
+                    "pattern": "leave-approval",
+                    "name": "LeaveApproval",
+                    "target": "LeaveApproval"
+                },
+                {
+                    "pattern": "customer-projects",
+                    "name": "CustomerProjects",
+                    "target": "CustomerProjects"
+                },
+
+                 {
+                    "pattern": "timesheet-Approval",
+                    "name": "Timesheet",
+                    "target": "timesheetApproval"
+                },
+                   {
+                    "pattern": "admin-reports",
+                    "name": "AdminReports",
+                    "target": "AdminReports"
+                },
+                {
+                    "pattern": "admin-settings",
+                    "name": "AdminProfile",
+                    "target": "adminSettings"
+                },
+                {
+                    "pattern": "employee",
+                    "name": "employeeDetails",
+                    "target": "employeeStatus"
+                },
+                {
+                    "pattern": "employee-main",
+                    "name": "employeeMain",
+                    "target": "employeeMain"
+                },
+                {
+                    "pattern": "employee-dashboard",
+                    "name": "EmployeeDashboard",
+                    "target": "EmployeeDashboard"
+                },
+                  {
+                    "pattern": "People-details",
+                    "name": "People",
+                    "target": "People"
+                },
+                  {
+                    "pattern": "employee-project",
+                    "name": "EmployeeProject",
+                    "target": "EmployeeProject"
+                },
+                  {
+                    "pattern": "employee-timesheet",
+                    "name": "EmployeeTimesheet",
+                    "target": "EmployeeTimesheet"
+                },
+                 {
+                    "pattern": "employee-leave",
+                    "name": "LeaveRequest",
+                    "target": "LeaveRequest"
+                },
+                 {
+                    "pattern": "employee-report",
+                    "name": "EmployeeReports",
+                    "target": "Reports"
+                },
+                 {
+                    "pattern": "employee-settings",
+                    "name": "EmployeeSettings",
+                    "target": "EmployeeSettings"
+                },
+                 {
+                    "pattern": "employee-notification",
+                    "name": "notification",
+                    "target": "Notification"
+                }
+            ],
+            "targets": {
+                "login": {
+                    "viewName": "LoginView",
+                    "viewId": "login",
+                    "viewLevel": 1,
+                    "controlId": "app",       
+                    "controlAggregation": "pages", 
+                    "viewType": "XML"
+
+                },
+                "main": {
+                    "viewName": "Main",
+                    "viewId": "Main",
+                    "controlId": "app",       
+                    "controlAggregation": "pages", 
+                    "viewType": "XML"
+                },
+                 "adminDashboard": {
+                    "viewName": "Dashboard",
+                    "parent": "main",
+                    "viewPath": "sap.employeeapp.view",
+                    "viewId": "dashboard",
+                    "controlId": "mainPages",       
+                    "controlAggregation": "pages", 
+                    "viewType": "XML"
+                },
+                "employeeStatus": {
+                    "parent": "main",
+                    "viewName": "EmployeeManagement",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                    "controlId": "mainPages",
+                    "viewType": "XML",
+                    "viewLevel": 1
+                },
+               "LeaveApproval":{
+                      "parent": "main",
+                    "viewName": "LeaveApproval",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                    "controlId": "mainPages",
+                    "viewType": "XML",
+                    "viewLevel": 1
+               },
+               "CustomerProjects":{
+                       "parent": "main",
+                    "viewName": "CustomerProjects",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                    "controlId": "mainPages",
+                    "viewType": "XML",
+                    "viewLevel": 1
+               },
+               "timesheetApproval":{
+                      "parent": "main",
+                    "viewName": "Timesheet",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                    "controlId": "mainPages",
+                    "viewType": "XML",
+                    "viewLevel": 1
+               },
+                 "AdminReports":{
+                    "parent": "main", 
+                    "viewName": "AdminReports",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                      "controlId": "mainPages",
+                    "viewLevel": 1
+                },
+                  "adminSettings":{
+                    "parent": "main", 
+                    "viewName": "AdminProfile",
+                    "viewPath": "sap.employeeapp.view",
+                    "controlAggregation": "pages",
+                      "controlId": "mainPages",
+                    "viewLevel": 1
+                },
+                "employeeMain": {
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "viewName": "EmployeeMain"
+                },
+                  "EmployeeDashboard": {
+                     "parent": "employeeMain", 
+                    "viewName": "EmployeeDashboard",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 2
+                },
+                 "People": {
+                    "parent": "employeeMain", 
+                    "viewName": "People",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                 "EmployeeProject": {
+                    "parent": "employeeMain", 
+                    "viewName": "EmployeeProject",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                "EmployeeTimesheet": {
+                    "parent": "employeeMain", 
+                    "viewName": "EmployeeTimesheet",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                "LeaveRequest":{
+                      "parent": "employeeMain", 
+                    "viewName": "LeaveRequest",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                "Reports":{
+                      "parent": "employeeMain", 
+                    "viewName": "EmployeeReports",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                "EmployeeSettings":{
+                      "parent": "employeeMain", 
+                    "viewName": "EmployeeSettings",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                },
+                "Notification":{
+                     "parent": "employeeMain", 
+                    "viewName": "Notification",
+                    "viewPath": "sap.employeeapp.view.Employee",
+                    "controlAggregation": "pages",
+                    "controlId": "Pages",
+                    "viewLevel": 1
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Employee.EmployeeSettings"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:form="sap.ui.layout.form">
+    <Page showHeader="false" class="sapUiResponsiveContentPadding">
+  <VBox class="sapUiContentPadding MainContainer">
+
+    <!-- Leave Request Header -->
+    <Title text="Employee Settings" level="H1" />
+
+    <!-- Leave Balance Overview -->
+    <!-- ✅ Fix: Panel wrapping the SimpleForm -->
+      <Panel headerText="Update Employee Details" width="80%" class="sapUiMediumMargin SettingsPanel" id="updateForm">
+        <form:Form editable="true" width="100%" >
+          <form:layout>
+            <form:ResponsiveGridLayout 
+              labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12"
+              columnsXL="2" columnsL="2" columnsM="1" />
+          </form:layout>
+          
+          <form:formContainers>
+            <form:FormContainer>
+              <form:formElements>
+                <!-- Row 1 -->
+                <form:FormElement label="Employee Name*">
+                  <form:fields>
+                    <Input  width="100%" id="employeename"/>
+                  </form:fields>
+                </form:FormElement>
+                
+                <form:FormElement label="Email id *">
+                  <form:fields>
+                    <Input  width="100%" id="updatedEmail"/>
+                  </form:fields>
+                </form:FormElement>
+                  <form:FormElement label="Phone no *">
+                  <form:fields>
+                    <Input  width="100%" id="updatedNo"/>
+                  </form:fields>
+                </form:FormElement>
+                 <form:FormElement label="Address*">
+                  <form:fields>
+                    <Input  width="100%" id="updatedadd"/>
+                  </form:fields>
+                </form:FormElement>
+                <form:FormElement label="Team">
+                  <form:fields>
+                    <Input  width="100%" id="employeeManager"/>
+                  </form:fields>
+                </form:FormElement>
+              </form:formElements>
+            </form:FormContainer>
+          </form:formContainers>
+        </form:Form>
+          <Button
+      text="Submit"
+      type="Emphasized"
+      press="updateInfo"
+      class="sapUiLargeMarginTop" />
+      </Panel>
+
+
+  </VBox>
+   <!-- <Button
+      text="SignOut"
+      type="Emphasized"
+      press="onSignout"
+      class="sapUiLargeMarginTop" /> -->
+
+  </Page>
+</mvc:View>

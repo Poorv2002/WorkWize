@@ -1,0 +1,132 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+  controllerName="sap.employeeapp.controller.CustomerProjects">
+  <html:link rel="stylesheet" type="text/css" href="css/Admin.css"/>
+  <Page>
+  <VBox>
+    <Dialog id="addDialog" title="Assign new Project" class="sapUiResponsivePadding">
+      <Input id="Id" placeholder="ID" />
+       <Input id="employee" placeholder="Employee" />
+      <Input id="newCus" placeholder="Customer" />
+      <Input id="newProj" placeholder="Project" />
+       <!-- <Input id="oldProj" placeholder="Completed Project" />
+      <Input id="upcomingProj" placeholder="Upcoming Project" /> -->
+      <Input id="newTeam" placeholder="Assigned Team" />
+      <Input id="projectmanager" placeholder="Project Manager" />
+      <Label  labelFor="deadLine"/>
+      <DatePicker
+        id="deadLine"
+        placeholder="Deadline"
+        class="sapUiSmallMarginBottom"/>
+      <Input id="status" placeholder="Status" />
+      <beginButton>
+        <Button text="Submit" press="onSubmitProject" type="Accept" />
+      </beginButton>
+      <endButton>
+        <Button text="Cancel" press="onCloseProject" />
+      </endButton>
+    </Dialog>
+    <VBox justifyContent="Start" class="sapUiSmallMarginTop title" >
+      <Title text="Customer Project" ></Title>
+    </VBox>
+    <VBox >
+      <HBox justifyContent="SpaceAround" class="sapUiSmallMarginBottom mainCard">
+        <VBox >
+          <GenericTile header="Total Projects" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{Project>/KPI/total}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="Active Projects" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{Project>/KPI/active}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="Completed" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{Project>/KPI/completed}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="Teams Engaged" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{Project>/KPI/teams}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+      </HBox>
+    </VBox>
+
+    <Table
+      id="myCusTable"
+      class="whiteTable"
+      items="{Project>/Projects}"
+      mode="None"
+      headerText="Customer Project"
+      inset="false">
+      <columns>
+        <Column>
+          <Text text="ID" />
+        </Column>
+        <Column>
+          <Text text="Employee" />
+        </Column>
+        <Column>
+          <Text text="Project" />
+        </Column>
+        <Column>
+          <Text text="Assigned Team" />
+        </Column>
+         <Column>
+          <Text text="Project Manager" />
+        </Column>
+        <Column>
+          <Text text="Deadline" />
+        </Column>
+        <Column>
+          <Text text="Status" />
+        </Column>
+        <Column>
+          <Text text="Action" />
+        </Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{Project>id}" />
+            <Text text="{Project>EmployeeName}" />
+            <Text text="{Project>project}" />
+            <Text text="{Project>team}" />
+            <Text text="{Project>manager}" />
+            <Text text="{Project>deadline}" />
+            <ObjectStatus
+              text="{Project>status}"
+              state="{path: 'Project>status', formatter: '.formatter.statusColor'}"
+              class="{path: 'Project>status', formatter: '.formatter.statusClass'}" />
+            <HBox id="Buttons">
+              <Button
+                type="Reject"
+                text="Delete"
+                press="onDeleteProject">
+                <customData>
+                  <core:CustomData key="id" value="{Project>id}" writeToDom="false" />
+                </customData>
+              </Button>
+              <Button text="Add" press="onAddProject" />
+            </HBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+</Page>
+</mvc:View>

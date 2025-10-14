@@ -1,0 +1,122 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.EmployeeManagement"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+>
+<Page showHeader="false" backgroundDesign="Solid">
+  <VBox class="EmpTable" >
+    <!-- <Button text="Add User" press="onAddUser" /> -->
+    <Dialog id="addUserDialog" title="Add New Employee" class="sapUiResponsivePadding">
+      <Input id="empId" placeholder="Employee ID" />
+      <Input id="empName" placeholder="Name" />
+       <!-- New fields -->
+       <Input id="empEmail" placeholder="Email" type="Email"/>
+       <Input id="empPassword" placeholder="Password" autocomplete="false"      type="Password"/>
+      <Input id="empBranch" placeholder="branch"/>
+      <Input id="empRole" placeholder="role" />
+      <Input id="empTeam" placeholder="Team" />
+      <Input  id="empContract" placeholder="contract"/>
+      <Input id="empPhone" placeholder="Phone Number" />
+      <Input id="empStatus" placeholder="Status (e.g. Present/On Leave)" />
+      <beginButton>
+        <Button text="Submit" press="onSubmitEmployee" type="Accept" />
+      </beginButton>
+      <endButton>
+        <Button text="Cancel" press="onCloseDialog" />
+      </endButton>
+    </Dialog>
+     <!-- Filter Bar -->
+    <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom">
+      <Title text="Employee List" level="H6" class="employee-title"/>
+    </HBox>
+    <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom" wrap="Wrap">
+           <HBox alignItems="Center" wrap="Wrap">
+                <HBox  justifyContent="Start" >
+                    <Select id="branchFilter" change="onFilterChange"  selectedKey="All" items="{
+                   path: 'Employee>/branches'
+                   }">
+                   <core:Item key="{Employee>branch}" text="{Employee>branch}" />
+                 </Select> 
+                   <Select id="divisionFilter" change="onFilterChange" selectedKey="All" items="{
+                      path: 'Employee>/teams'
+                     }" class="sapUiSmallMarginBegin">
+                     <core:Item key="{Employee>team}" text="{Employee>team}" />
+                   </Select>
+                </HBox>
+
+                  <SearchField id="searchField" class="sapUiSmallMarginEnd" placeholder="Search by name..." liveChange="onFilterChange" />
+      </HBox>
+      <HBox>
+        <Button text="Export" press="onExport" />
+        <Button text="Add User" press="onAddUser"  class="sapUiSmallMarginBegin" type="Accept" />
+      </HBox>
+    </HBox>
+
+    <Table
+      id="myTable"
+       noDataText="No matching employee found"
+      items="{Employee>/FilteredEmployees}"
+      mode="None"
+      class="peopleTable responsive-table"
+      inset="false">
+      <columns>
+        <Column>
+          <Text text="ID" />
+        </Column>
+        <Column>
+          <Text text="Name" />
+        </Column>
+        <Column>
+          <Text text="Branch" />
+        </Column>
+        <Column>
+          <Text text="Role" />
+        </Column>
+        <Column>
+          <Text text="Team" />
+        </Column>
+        <Column>
+          <Text text="Contract type" />
+        </Column>
+        <Column>
+          <Text text="PhoneNo" />
+        </Column>
+        <Column>
+          <Text text="Status" />
+        </Column>
+        <Column>
+          <Text text="Action" />
+        </Column> 
+      </columns>
+      <items>
+        <ColumnListItem  class="tableCells">
+          <cells>
+            <Text text="{Employee>id}" />
+            <Text text="{Employee>name}" />
+            <Text text="{Employee>branch}" />
+            <Text text="{Employee>role}" />
+            <Text text="{Employee>team}" />
+            <Text text="{Employee>contract}" />
+            <Text text="{Employee>phoneNumber}" />
+            <!-- <Text text="{Employee>status}" /> -->
+            <ObjectStatus
+              text="{Employee>status}"
+              state="{path: 'Employee>status', formatter: '.formatter.loadStatus'}"/>
+             <Button text="Set Leave Balance" press=".onOpenLeaveBalanceDialog"  />
+            <Button
+              text="Delete"
+              press="onDeletePress">
+              <customData>
+                <core:CustomData key="empId" value="{Employee>id}" writeToDom="false" />
+              </customData>
+            </Button>
+
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+  </Page>
+</mvc:View>

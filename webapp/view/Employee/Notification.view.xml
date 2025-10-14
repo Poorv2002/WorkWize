@@ -1,0 +1,41 @@
+<mvc:View xmlns:core="sap.ui.core"
+xmlns="sap.m"
+xmlns:mvc="sap.ui.core.mvc"
+controllerName="sap.employeeapp.controller.Employee.Notification">
+
+<VBox  class="sapUiSmallMargin " justifyContent="SpaceBetween" >
+ <HBox  class="sapUiSmallPadding" justifyContent="SpaceBetween" >
+      <core:Icon 	src="sap-icon://bell"
+			class="size2"
+      color="orange" />
+     <Title text="Notification" level="H3"  class="sapUiSmallMarginBegin" />
+     <Button icon='sap-icon://decline' class="sapUiSmallMarginEnd" press='updateNotification'/>
+ </HBox>
+        <VBox  class="notofication" width="50%" justifyContent="Start" >
+        <Text
+        text="No Notifications Found"
+        visible="{= ${notification>/Notification}.length === 0  }"
+        class="sapUiSmallMarginBottom"
+        />
+        <List
+        items="{
+            path: 'notification>/Notification',
+            filters: [{ path: 'read', operator: 'EQ', value1: false }]
+            }"
+        visible="{= ${notification>/Notification}.length > 0 }"
+    >
+        <CustomListItem>
+            <VBox
+                class="sapUiCard sapUiSmallMargin"
+                width="100%"
+            >
+                <Title text="{notification>category}" visible="{= !${notification>read} }" level="H4"/>
+                <Text text="{notification>response}" visible="{= !${notification>read} }" />
+                <!-- <Text text="{notification>date}" class="sapUiTinyMarginTop"/> -->
+            </VBox>
+        </CustomListItem>
+    </List>
+      </VBox>
+      </VBox>
+</mvc:View>
+

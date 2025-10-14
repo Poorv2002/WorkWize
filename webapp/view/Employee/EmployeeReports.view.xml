@@ -1,0 +1,116 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Employee.EmployeeReports"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <VBox class="sapUiContentPadding">
+    <!-- <Title text="Reports" level="H1" class="sapUiSmallMarginBottom"/> -->
+    <HBox justifyContent="SpaceBetween" alignItems="Center">
+      <Title text="Reports" level="H2"  class="sapUiSmallMarginBottom ReportsHead"/>
+    </HBox>
+
+    <!-- IconTabBar for Reports -->
+    <IconTabBar id="ReportsTab" expandable="false" class="centeredTabs">
+      <items>
+        <IconTabFilter text="Leave Report" key="leave" icon="sap-icon://general-leave-request" >
+        <VBox alignItems="End" class="sapUiSmallMarginBottom">
+            <Button icon="sap-icon://download"  press="onDownloadLeave" class="reportBtn"/>
+        </VBox>
+       
+      
+           <!-- <core:Fragment id="LeaveFilter" fragmentName="sap.employeeapp.view.fragments.ReportFilter" type="XML"/> -->
+          <Table id="LeaveReportTable" class="responsive-table"
+            inset="false" items="{leaveRequests>/LeaveRequests}"
+            noDataText="No leave requests found">
+            <columns>
+              <Column><ObjectIdentifier title="Employee Id"/></Column>
+              <Column><ObjectIdentifier title="Name"/></Column>
+              <Column><ObjectIdentifier title="Leave Type"/></Column>
+              <Column><ObjectIdentifier title="Requested Days"/></Column>
+              <Column><ObjectIdentifier title="Status"/></Column>
+              <Column><ObjectIdentifier title="Reason"/></Column>
+              <Column><ObjectIdentifier title="Approval"/></Column>
+            </columns>
+            <items>
+            <ColumnListItem>
+                  <Text text="{leaveRequests>id}"/>
+                  <Text text="{leaveRequests>name}"/>
+                  <Text text="{leaveRequests>type}"/>
+                  <Text text="{leaveRequests>requestedDays}"/>
+            <ObjectStatus
+              text="{leaveRequests>status}"
+              state="{path: 'leaveRequests>status', formatter: '.formatter.leaveValue'}"
+              class= "{path: 'leaveRequests>status' , formatter: '.formatter.leaveValue'}" />
+            <Text text="{leaveRequests>reason}"/>
+            <Text text="{leaveRequests>status}"/>
+             </ColumnListItem>
+
+            </items>
+          </Table>
+        </IconTabFilter>
+
+        <!-- Timesheet Report -->
+        <IconTabFilter   text="Timesheet Report" key="timesheet" icon="sap-icon://timesheet">
+         <VBox alignItems="End" class="sapUiSmallMarginBottom">
+            <Button icon="sap-icon://download"  press="onDownloadLeave" class="reportBtn"/>
+        </VBox>
+                 <!-- <core:Fragment id="TimesheetFilter" fragmentName="sap.employeeapp.view.fragments.ReportFilter" type="XML"/> -->
+              <Table id="TimesheetReportTable" 
+            inset="false" items="{fetchSheet>/Timesheet}"
+            noDataText="No leave requests found">
+            <columns>
+              <Column><ObjectIdentifier title="Name"/></Column>
+              <Column><ObjectIdentifier title="Role"/></Column>
+              <Column><ObjectIdentifier title="Project Name"/></Column>
+              <Column><ObjectIdentifier title="Status"/></Column>
+              <Column><ObjectIdentifier title="Submitted At"/></Column>
+            </columns>
+            <items>
+            <ColumnListItem>
+              <Text text="{fetchSheet>employeeName}"/>
+              <Text text="{fetchSheet>roleName}"/>
+              <Text text="{fetchSheet>projectName}"/>
+               <ObjectStatus
+              text="{fetchSheet>status}"
+              state="{path: 'fetchSheet>status', formatter: '.formatter.sheetValue'}"
+              class= "{path: 'fetchSheet>status' , formatter: '.formatter.sheetValue'}" />
+              <Text text="{fetchSheet>submittedAt}"/>
+             </ColumnListItem>
+            </items>
+          </Table>
+        </IconTabFilter>
+        <IconTabFilter text="Project Report" key="project" icon="sap-icon://project-definition-triangle">
+         <VBox alignItems="End" class="sapUiSmallMarginBottom">
+            <Button icon="sap-icon://download"  press="onDownloadLeave" class="reportBtn"/>
+        </VBox>
+                    <!-- <core:Fragment id="ProjectFilter" fragmentName="sap.employeeapp.view.fragments.ReportFilter" type="XML"/> -->
+                 <Table id="ProjectReport"
+            inset="false" items="{fetchProject>/Project}"
+            noDataText="No leave project found">
+            <columns>
+              <Column><ObjectIdentifier title="Customer"/></Column>
+              <Column><ObjectIdentifier title="Team"/></Column>
+              <Column><ObjectIdentifier title="Project Name"/></Column>
+              <Column><ObjectIdentifier title="Status"/></Column>
+              <Column><ObjectIdentifier title="Deadline"/></Column>
+            </columns>
+            <items>
+            <ColumnListItem>
+              <Text text="{fetchProject>customer}"/>
+              <Text text="{fetchProject>team}"/>
+              <Text text="{fetchProject>project}"/>  
+              <!-- <Text text="{fetchProject>status}"/> -->
+                <ObjectStatus
+              text="{fetchProject>status}"
+              state="{path: 'fetchProject>status', formatter: '.formatter.statusValue'}"
+              class= "{path: 'fetchProject>status' , formatter: '.formatter.statusValue'}" />
+              <Text text="{fetchProject>deadline}"/>
+             </ColumnListItem>
+            </items>
+          </Table>
+        </IconTabFilter>
+      </items>
+    </IconTabBar>
+  </VBox>
+</mvc:View>

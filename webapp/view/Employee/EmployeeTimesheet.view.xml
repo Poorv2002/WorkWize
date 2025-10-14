@@ -1,0 +1,304 @@
+<mvc:View
+    controllerName="sap.employeeapp.controller.Employee.Timesheet"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <VBox class="sapUiSmallMargin mainTimesheet">
+        <!-- Header -->
+        <HBox
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            class="headerSection"
+        >
+            <Title
+                text="My timesheet"
+                level="H2"
+            />
+        </HBox>
+
+        <!-- Date Picker -->
+        <VBox class="DateSection">
+            <HBox
+                alignItems="Center"
+                justifyContent="SpaceBetween"
+            >
+                <HBox alignItems="Center">
+                    <DatePicker
+                        id="datePicker"
+                        displayFormat="dd-MMM yyyy"
+                    />
+                    <Button
+                        icon="sap-icon://refresh"
+                        press="refreshDate"
+                        class="sapUiSmallMarginBegin"
+                    />
+                </HBox>
+                <Button
+                    text="My timesheet's report"
+                    type="Emphasized"
+                    press="onDownloadTimesheet"
+                />
+            </HBox>
+        </VBox>
+        <!-- Project Rows -->
+
+        <!-- Dynamic Timesheet Rows -->
+        <VBox
+            id="timesheetRows"
+            class="dynamictimesheet"
+        >
+            <items>
+                <HBox
+                    alignItems="Center"
+                    justifyContent="Start"
+                    class="sapUiTinyMargin sretchItems"
+                >
+                    <!-- Close -->
+                    <Button
+                        icon="sap-icon://sys-minus"
+                        press="onCloseButton"
+                        class="sapUiTinyMarginEnd"
+                    />
+
+                    <!-- Project -->
+                    <VBox class="fieldBox">
+                        <Label
+                            text="Project"
+                            labelFor="fetchProject"
+                        />
+                        <ComboBox
+                            id="fetchProject"
+                            placeholder="Select Project"
+                            items="{Project>/project}"
+                        >
+                            <items>
+                                <core:Item
+                                    key="{Project>id}"
+                                    text="{Project>project}"
+                                />
+                            </items>
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Role -->
+                    <VBox class="fieldBox">
+                        <Label
+                            text="Role"
+                            labelFor="addRole"
+                        />
+                        <ComboBox
+                            id="addRole"
+                            placeholder="Select Role"
+                            items="{Employees>/employee}"
+                        >
+                            <items>
+                                <core:Item
+                                    key="{Employees>id}"
+                                    text="{Employees>role}"
+                                />
+                            </items>
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Action -->
+                    <VBox class="fieldBox wideField">
+                        <Label
+                            text="Action"
+                            labelFor="addActivity"
+                        />
+                        <Input
+                            id="addActivity"
+                            placeholder="Enter activity"
+                        />
+                    </VBox>
+
+                    <!-- Days -->
+                    <VBox class="dayBox">
+                        <Label text="Mon" />
+                        <Input
+                            id="addMonday"
+                            placeholder="0.00"
+                            class="workInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Tue" />
+                        <Input
+                            id="addTuesday"
+                            placeholder="0.00"
+                            class="workInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Wed" />
+                        <Input
+                            id="addWednesday"
+                            placeholder="0.00"
+                            class="workInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Thu" />
+                        <Input
+                            id="addThursday"
+                            placeholder="0.00"
+                            class="workInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Fri" />
+                        <Input
+                            id="addFriday"
+                            placeholder="0.00"
+                            class="workInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Sat" />
+                        <Input
+                            value="0.00"
+                            class="weekendInput"
+                        />
+                    </VBox>
+                    <VBox class="dayBox">
+                        <Label text="Sun" />
+                        <Input
+                            value="0.00"
+                            class="weekendInput"
+                        />
+                    </VBox>
+                </HBox>
+            </items>
+        </VBox>
+        <HBox
+            class="sapUiResponsiveMargin"
+            justifyContent="Start"
+        >
+            <HBox
+                class="sapUiSmallMarginTop"
+                justifyContent="Start"
+            >
+                <Button
+                    class="addRow"
+                    text="+ Add row"
+                    press="onAddRow"
+                />
+            </HBox>
+            <HBox
+                class="sapUiSmallMarginTop buttons"
+                justifyContent="End"
+                 width="100%" 
+            >
+                <Button
+                    text="Reject"
+                    type="Reject"
+                    press="onCloseButton"
+                />
+                <Button
+                    text="Submit"
+                    type="Accept"
+                    press="onSubmitTimesheet"
+                />
+            </HBox>
+        </HBox>
+        <!-- Comments Table -->
+        <Table
+            id="commentsTable"
+            headerText="TimeSheet Status"
+            items="{Timesheet>/timesheet}"
+            class="sapUiSmallMarginTop responsive-table"
+            inset="false"
+        >
+            <columns>
+                <Column>
+                    <Text text="Date" />
+                </Column>
+                <Column>
+                    <Text text="Project Task" />
+                </Column>
+                <Column>
+                    <Text text="Role" />
+                </Column>
+                <Column>
+                    <Text text="Activity" />
+                </Column>
+                <Column>
+                    <Text text="Hours" />
+                </Column>
+                <Column>
+                    <Text text="Status" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{Timesheet>submittedAt}" />
+                        <Text text="{Timesheet>projectName}" />
+                        <Text text="{Timesheet>roleName}" />
+                        <Text text="{Timesheet>activity}" />
+                        <Text text="{Timesheet>time/totalHours}" />
+                        <ObjectStatus
+                            text="{Timesheet>status}"
+                            state="{= ${Timesheet>status} === 'Approved' ? 'Success' : 'Warning'}"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <!-- Assigned Projects -->
+        <HBox
+            justifyContent="SpaceBetween"
+            alignItems="Start"
+            class="sapUiSmallMarginTop projectContainer"
+        >
+            <VBox class="sapUiSmallMarginTop projectSection ">
+                <Text
+                    text="Projects you are assigned to"
+                    class="sapUiTinyMarginBottom"
+                />
+                <HBox
+                    wrap="Wrap"
+                    class="projectList"
+                    items="{Project>/project}"
+                >
+                    <Button text="{Project>project}" />
+                </HBox>
+            </VBox>
+
+            <!-- Legend -->
+            <VBox class="legendSection">
+                <Text
+                    text="Legend"
+                    class="sapUiTinyMarginBottom"
+                />
+                <HBox class="legendItem">
+                    <Text
+                        text="8.00"
+                        class="legendWorkday"
+                    />
+                    <Text text="Workday" />
+                </HBox>
+                <HBox class="legendItem">
+                    <Text
+                        text="8.00"
+                        class="legendHoliday"
+                    />
+                    <Text text="Holiday" />
+                </HBox>
+                <HBox class="legendItem">
+                    <Text
+                        text="0.00"
+                        class="legendToday"
+                    />
+                    <Text text="Today" />
+                </HBox>
+                <!-- <HBox class="legendItem">
+            <Text text="8.00" class="legendOvertime"/> <Text text="Overtime/undertime"/>
+        </HBox> -->
+            </VBox>
+        </HBox>
+    </VBox>
+</mvc:View>

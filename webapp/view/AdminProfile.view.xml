@@ -1,0 +1,67 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.AdminProfile"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout.form">
+  <Page showHeader="false" backgroundDesign="Solid">
+  <VBox  class="profileFormContainer" width="100%">
+    <VBox  class="profileFormCard">
+    
+    <!-- Basic Information -->
+    <HBox class="profileAvatar">
+      <Avatar src="images/image copy 2.png" displaySize="XL"/>
+    </HBox>
+
+    <!-- Address Information -->
+    <Panel headerText="Address Information" expandable="false" class="sapUiSmallMarginBottom">
+      <l:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12">
+        
+        <Label text="Address Line 1 *"/>
+        <Input id="address" value="" required="true" placeholder="Enter address line 1"/>
+
+        <Label text="Address Line 2"/>
+        <Input id="address2" value="" placeholder="Enter address line 2"/>
+
+        <Label text="Country *"/>
+        <Select required="true" id="countrySelect" forceSelection="true">
+          <items>
+            <core:Item key="IN" text="India"/>
+            <core:Item key="US" text="United States"/>
+            <core:Item key="UK" text="United Kingdom"/>
+          </items>
+        </Select>
+
+        <Label text="State *"/>
+        <Input id="State" value="" required="true" placeholder="Enter state"/>
+
+        <Label text="City *"/>
+        <Input  id="City" value="" required="true" placeholder="Enter city"/>
+
+        <Label text="Pin Code *"/>
+        <Input id="pin" value="" required="true" type="Number" placeholder="Enter pincode"/>
+      </l:SimpleForm>
+    </Panel>
+
+    <!-- Footer Buttons -->
+    <HBox justifyContent="End" class="profileFormActions">
+      <Button text="Cancel" type="Reject" press="onCancel"/>
+      <Button text="Save Changes" type="Emphasized" press="onSubmitProfile" class="sapUiTinyMarginBegin"/>
+    </HBox>
+    <!-- Settings -->
+        <!-- <VBox>
+        <Button text="Sign Out" icon="sap-icon://bell" press="onSignOut"/>
+        </VBox> -->
+  </VBox>
+  </VBox>
+         <Bar class="footerBar">
+        <contentMiddle>
+          <Text text="CAPITA" />
+        </contentMiddle>
+        <contentRight>
+          <Text text="Version: 1.0.0.11" />
+        </contentRight>
+    </Bar>
+  </Page>
+</mvc:View>
+

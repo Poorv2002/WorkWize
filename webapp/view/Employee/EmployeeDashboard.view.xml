@@ -1,0 +1,87 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Employee.EmployeeDashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:layout="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="Solid" class="dashboardPage">
+    <content>
+    <VBox class="sapUiSmallMargin dashboardContainer" visible="{= !${Dashboard>/busy} }">
+      
+      <HBox class="dashboardChartsRow" justifyContent="SpaceAround" alignItems="Stretch">
+        <!-- 📊 Employee Count by Branch -->
+        <Panel headerText="Company Facts" class="dashboardPanel">
+          <viz:VizFrame
+            id="employeeChart"
+            height="250px"
+            width="100%"
+            vizType="stacked_bar"
+            uiConfig="{applicationSet:'fiori'}" />
+        </Panel>
+
+        <!-- 📈 Project Stats -->
+        <Panel headerText="Statistics" class="dashboardPanel">
+          <viz:VizFrame
+            id="projectChart"
+            height="250px"
+            width="100%"
+            vizType="donut"
+            uiConfig="{applicationSet:'fiori'}" />
+        </Panel>
+      </HBox>
+      
+      <!-- 📦 Assigned Cards - Now with larger size -->
+      <HBox justifyContent="SpaceAround" class="cardSection">
+        <f:Card class="customCard">
+          <f:header>
+            <card:Header
+              title="Assigned Risk"
+              iconSrc="sap-icon://warning2" />
+          </f:header>
+          <f:content>
+            <VBox justifyContent="Center" alignItems="Center" height="100%">
+              <Text text="No risks found" class="sapUiMediumMargin" />
+            </VBox>
+          </f:content>
+        </f:Card>
+
+        <f:Card class="customCard">
+          <f:header>
+            <card:Header
+              title="Assigned Actions"
+              iconSrc="sap-icon://accelerated" />
+          </f:header>
+          <f:content>
+            <VBox justifyContent="Center" alignItems="Center" height="100%">
+              <Text text="No Actions found" class="sapUiMediumMargin" />
+            </VBox>
+          </f:content>
+        </f:Card>
+      </HBox>
+
+      <!-- 📦 Footer -->
+      <Bar class="footerBar">
+        <contentMiddle>
+          <Text text="CAPITA" />
+        </contentMiddle>
+        <contentRight>
+          <Text text="Version: 1.0.0.11" />
+        </contentRight>
+      </Bar>
+    </VBox>
+
+    <!-- 🔄 Loading Placeholder -->
+    <VBox visible="{Dashboard>/busy}" class="sapUiSmallMargin" justifyContent="Center" alignItems="Center">
+      <BusyIndicator size="2rem" />
+      <Text text="Loading dashboard data..." />
+    </VBox>
+    </content>
+  </Page>
+</mvc:View>

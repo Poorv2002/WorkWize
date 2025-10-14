@@ -1,0 +1,75 @@
+<mvc:View
+xmlns="sap.m"
+ xmlns:core="sap.ui.core"
+xmlns:mvc="sap.ui.core.mvc"
+controllerName="sap.employeeapp.controller.LeaveApproval"
+>
+<VBox>
+    <Title text="Leave Approval" level="H1" class="sapUiContentPadding title" />
+    <Table
+      id="leaveapproval"
+       noDataText="No matching employee found"
+      items="{leaveRequest>/LeaveRequests}"
+      mode="None"
+      class="leaveApproval"
+      inset="false">
+      <columns>
+         <Column>
+          <Text text="EmployeeID" />
+        </Column>
+        <Column>
+          <Text text="Employee" />
+        </Column>
+        <Column>
+          <Text text="Duration" />
+        </Column>
+        <Column>
+          <Text text="Type" />
+        </Column>
+        <Column>
+          <Text text="Reason" />
+        </Column>
+        <Column>
+          <Text text="Status" />
+        </Column>
+        <Column>
+          <Text text="Action" />
+        </Column>  
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+             <Text text="{leaveRequest>id}" />
+            <Text text="{leaveRequest>name}" />
+            <Text text="{leaveRequest>requestedDays}" />
+             <Text id="leavetype" text="{leaveRequest>type}" />
+            <Text text="{leaveRequest>reason}" />
+                 <ObjectStatus
+              text="{leaveRequest>status}"
+              state="{path: 'leaveRequest>status', formatter: '.formatter.leaveValue'}"
+              class= "{path: 'leaveRequest>status' , formatter: '.formatter.leaveValue'}" />
+            <!-- <Text text="{Timesheet>status}" /> -->
+              <!-- <ObjectStatus 
+                text="{Timesheet>status}"
+                state="{
+                  path: 'Timesheet>status',
+                  formatter: '.formatter.statusValue'
+                }"/> -->
+           <HBox  >
+              <Button text="Approve" press="approveLeave" type="Accept" >
+            </Button>
+             <Button
+              type="Reject"
+              text="Reject"
+              press="rejectLeave">
+            <customData>
+            <core:CustomData key="Id" value="{leaveRequest>id}" />
+           </customData>
+           </Button>
+          </HBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+</VBox>
+</mvc:View>

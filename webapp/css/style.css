@@ -1,0 +1,17 @@
+#employeeChart {
+  min-height: 300px;
+  background: red !important;
+  border: 1px solid #ddd;
+}
+
+html, body,#__xmlview0--Pages{
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+}
+
+.font1{
+  font-size: 2rem !important;
+}
+
+/* style for employee dashboard */

@@ -1,0 +1,35 @@
+<mvc:View 
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  controllerName="sap.employeeapp.controller.LoginView"
+>
+  <VBox 
+    alignItems="Center" 
+    justifyContent="Center"
+    class="sapUiResponsiveMargin loginFormContainer"
+
+  >
+    <VBox width="40%" class="loginBox">
+      <Title text="Login" level="H1" class="loginTitle"/>
+
+      <Label text="Enter your Email" labelFor="email"/>
+      <Input id="email" placeholder="Enter your email" type="Email" value="" width="100%">
+        <customData>
+          <core:CustomData key="autocomplete" value="new-email" writeToDom="true"/>
+        </customData>
+      </Input>
+
+      <Label text="Enter your Password" labelFor="password"/>
+      <Input id="password" autocomplete="false" placeholder="Enter your password" value="" type="Password" width="100%">
+        <customData>
+          <core:CustomData key="autocomplete" value="new-password" writeToDom="true"/>
+        </customData>
+      </Input>
+
+      <Button  press="onLogin" text="Login" type="Emphasized" class="sapUiSmallMarginEnd loginBtn"/>
+    </VBox>
+  </VBox>
+</mvc:View>
+

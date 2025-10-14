@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <OverflowToolbar>
+    <!-- Filter Button -->
+    <MenuButton text="Filter" icon="sap-icon://filter" buttonMode="Split">
+      <menu>
+        <Menu itemSelected=".onFilterSelect">
+          <MenuItem text="All" key="all"/>
+          <MenuItem text="By Name" key="name"/>
+          <MenuItem text="By Status" key="status"/>
+        </Menu>
+      </menu>
+    </MenuButton>
+    
+    <!-- Dynamic Select Dropdown -->
+    <Select id="filterSelect" visible="false" width="200px" 
+            change=".onFilterConfirm" items="{filterOptions>/options}">
+      <core:Item key="{filterOptions>key}" text="{filterOptions>text}" />
+    </Select>
+    
+    <!-- Sort Button -->
+    <MenuButton text="Sort" icon="sap-icon://sort" buttonMode="Split">
+      <menu>
+        <Menu itemSelected=".onSortSelect">
+          <MenuItem text="Newest" key="newest" />
+          <MenuItem text="Last 7 Days" key="last7" />
+          <MenuItem text="Last 1 Month" key="lastMonth" />
+        </Menu>
+      </menu>
+    </MenuButton>
+  </OverflowToolbar>
+</core:FragmentDefinition>
+

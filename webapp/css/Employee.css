@@ -1,0 +1,652 @@
+.dashboardPage {
+  background-color: #f8f9fb;
+}
+
+.dashboardChartsRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dashboardContainer {
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* 📊 Panels (Charts) */
+.dashboardPanel {
+  background: #fff !important;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  padding: 1rem;
+  flex: 1;
+  min-width: 450px;
+}
+
+/* 📦 Cards (Assigned Risks/Actions) */
+.cardSection {
+  margin-top: 1rem;
+  gap: 1.5rem;
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.customCard {
+  width: 100% !important;
+  /* Changed from fixed width to percentage */
+  min-height: 250px !important;
+  /* Increased height */
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #fff !important;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  min-width: 450px;
+}
+
+.customCard .sapFCardContent {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.dashboardCard {
+  flex: 1;
+  min-width: 350px;
+}
+
+/* 📦 Footer */
+.footerBar {
+  background: #fff !important;
+  border-radius: 12px;
+  margin-top: 1rem;
+  box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.06);
+  padding: 0.5rem 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .dashboardChartsRow {
+    flex-direction: column;
+  }
+
+  .cardSection {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .customCard {
+    width: 90% !important;
+  }
+}
+
+/* Employee ppl management  */
+
+.EmpTable {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.peopleTable {
+  background: #fff !important;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  flex: 1;
+  border-left: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tableCells:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Alternate row striping */
+.sapMListTblRow:nth-child(even) {
+  background-color: #f2f2f2 !important;
+}
+
+.employee-title {
+  margin-top: 1rem;
+  font-size: large;
+  /* font-weight: bold; */
+}
+
+@media screen and (max-width: 700px) {
+  .responsive-table ,.project-table {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    /* smooth scroll on iOS */
+  }
+
+   .project-table table{
+    width:max-content;
+    min-width:600px;
+   }
+  .responsive-table table {
+    width: max-content;
+    /* makes inner table keep full width */
+    min-width: 600px;
+    /* force scroll if content wider */
+  }
+
+  .dynamictimesheet{
+    width:100% !important;
+  }
+
+  .dynamictimesheet .sapMFlexItem {
+    flex: 1 0.2 100%;
+    /* force each input to take full width */
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  /* Make every input / combo box take full width */
+  .dynamictimesheet .sapMInputBaseInner,
+  .dynamictimesheet .sapMComboBoxInput {
+    width: 100% !important;
+    max-width: 100%;   /* reset your earlier max-width */
+    box-sizing: border-box; /* ensures padding fits in width */
+  }
+  .wideField {
+    width:100% ;
+    flex: 1 1 100% !important;  /* each one takes full row */
+    max-width: 100% !important;
+  }
+ 
+   .sretchItems {
+     flex-wrap: wrap !important;  /* allow wrapping */
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.1rem;
+  }
+}
+
+  .removeCell .sapMBtn {
+    margin-top: 0;
+    /* no extra gap on mobile */
+    align-self: flex-end;
+  }
+
+  .projectContainer {
+    flex-direction: column;
+  }
+
+  .projectSection .sapMBtn {
+    flex-direction: column;
+    width: 100% !important;
+  }
+
+  .legendSection {
+    width: 100% !important;
+  }
+
+  /* project details
+  */
+  /* default (desktop) */
+.responsive-project {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  }
+
+  .responsive-project>.sapMFlexItem {
+    width: 100% !important;
+    /* Make each VBox occupy full width */
+    margin: 0 0 1rem 0 !important;  
+    /* Top ,right,bottom,left */
+    /* Add spacing between stacked panels */
+  }
+
+  .responsive-table,
+  .Description,
+  .Team-list,
+  .deadline-card,
+  #statusChartBox {
+    width: 100% !important;
+    /* Stretch each child content to full width */
+    max-width: 100% !important;
+  }
+
+  #statusChartDiv {
+    width: 100% !important;
+    /* Make chart responsive */
+  }
+
+
+
+/* Timesheet css */
+
+
+
+.mainTimesheet {
+  background-color: #f9f9f9;
+  padding: 1rem;
+}
+
+.headerSection {
+  margin-bottom: 1rem;
+}
+
+.DateSection,
+.dynamictimesheet,
+.statusTable,
+.SettingsPanel {
+  background: #fff !important;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Timesheet row styling */
+
+.dynamictimesheet .sapMFlexItem {
+  margin-right: 0.8rem;
+}
+
+/* Make inputs and combos same height */
+/* .dynamictimesheet .sapMInputBase,
+.dynamictimesheet .sapMComboBox {
+  min-width: 1rem;
+  height: 2.5rem;
+} */
+
+.removeCell .sapMBtn {
+  margin-top: 1.5rem;
+  /* aligns with input fields */
+}
+
+@media (min-width: 700px) {
+  .form-container .form-field {
+    flex: 1 1 45%;
+    /* each input takes ~45% width */
+    max-width: 300px;
+    /* optional: cap the size */
+  }
+
+  .form-container select,
+  .form-container input {
+    font-size: 0.9rem;
+    /* smaller text */
+    padding: 0.4rem 0.6rem;
+    /* tighter padding */
+  }
+  .fieldBox ,.dayBox {
+  max-width: 12rem !important ;
+  }
+  
+}
+
+/* input labels color  */
+
+/* Flat, modern input fields */
+.dynamictimesheet .sapMInputBaseInner {
+  border: 1px solid #ddd;
+  box-shadow: none !important;
+  font-size: 0.9rem;
+  text-align: center; /* center numbers like in screenshot */
+  padding: 0.4rem 0.6rem;
+  transition: all 0.2s ease-in-out;
+}
+
+/* combobox roles  */
+.dynamictimesheet .sapMComboBoxInput {
+  /* border-radius: 6px; */
+  min-width: 8rem;  /* project/role dropdowns need more space */
+  max-width: 12rem;
+  text-align: left;
+}
+
+.fieldBox{
+  max-width: 8rem !important ;
+}
+
+/* Action input (middle text box) */
+.actionInput .sapMInputBaseInner {
+  min-width: 10rem;
+  max-width: 14rem;
+  text-align: left;
+}
+
+/* RemoveCell (minus button) aligned properly */
+.removeCell .sapMBtn {
+  margin-top: 1.2rem !important;
+}
+/* Add Row */
+.addRow {
+  border-radius: 6px;
+}
+
+/* Reject Button */
+.sapMBtnReject {
+  border-radius: 6px;
+  
+}
+
+/* Remove flex overrides on the button itself */
+.buttons .sapMBtn {
+  margin-left: 0.5rem;   /* just spacing between Reject & Submit */
+}
+
+/* optional: space buttons slightly apart */
+.buttons {
+  width: 100%;           /* ensure HBox fills row */
+  justify-content: flex-end; /* push to right */
+}
+/* Submit Button */
+.sapMBtnAccept {
+  justify-content: space-around;
+  border-radius: 6px;
+}
+
+
+/* Compact Inputs */
+.dynamictimesheet .sapMInputBaseInner,
+.dynamictimesheet .sapMComboBoxInput {
+   height: 2rem;
+  font-size: 0.85rem;
+   padding: 0.1rem 0.2rem;    
+   /* horizontal space inside inputs  */
+  border: 1px solid #ddd;
+  box-shadow: none !important;
+}
+/* Reduce spacing between inputs */
+.sretchItems > * {
+  margin-right: 0.2rem;   /* decrease until you’re happy */
+}
+/* Row behaves like a flex grid */
+.sretchItems {
+  display: flex;
+  flex-wrap: nowrap;        /* allow wrapping */
+  align-items: flex-end;
+  /* gap: 0.2rem; */
+  overflow-x: auto; 
+   /* padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f1f1; */
+}
+
+/* Every field box (Project, Role, Action, Day) */
+.fieldBox, .dayBox {
+  flex: 0 0 auto;      /* fixed size, no stretch */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* Wide action field */
+.wideField .sapMInputBaseInner {
+  min-width: 10rem;
+  max-width: 14rem;
+  text-align: left;
+}
+
+/* Label + input grouped */
+.sretchItems .sapMFlexItem {
+  flex: 0 0 auto;         /* no stretching */
+}
+@media (min-width: 900px) {
+  .dynamictimesheet .sapMInputBaseInner,
+  .dynamictimesheet .sapMComboBoxInput {
+    min-width: 5rem;
+    max-width: 7rem;
+  }
+}
+.weekendInput input {
+    color: red !important;
+    font-weight:bold;
+}
+.workInput input{
+  color: green !important;
+  font-weight: small;
+}
+.dayBox input{
+  max-width: 1rem !important;
+}
+/* Legend Section */
+.legendSection {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  min-width: 300px;
+  /* fix width like in first design */
+  min-height: 100px;
+}
+
+.projectContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Project badges */
+.projectList {
+  gap: 0.5rem;
+}
+
+.projectBadge {
+  background: #eef3ff;
+  border: 1px solid #cfd8ff;
+  border-radius: 15px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: #2a3f8c;
+}
+
+/* Legend styles */
+.legendItem {
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+  width: 40%;
+}
+
+.legendWorkday {
+  background-color: #2a6df5;
+  color: white;
+  padding: 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.legendHoliday {
+  color: white;
+  border: 1px solid red;
+  background-color: red;
+  padding: 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.legendToday {
+  border: 1px solid #2a3f;
+  background-color: #2a3f;
+  color: white;
+  padding: 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.legendOvertime {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.projectSection {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  flex: 2;
+  /* take remaining space */
+}
+
+/* Add Row button */
+.addRow {
+  margin-left: 0;
+  align-items: start;
+}
+
+/* .addRow:hover {
+  background-color: #f1f6ff;
+}  */
+
+/* Reponsive design */
+
+/* leave req form */
+
+.leaveReq {
+  background: #fff !important;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.Leavesubmit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.LeaveHeading {
+  color: #031b4b ! important;
+  font-size: larger;
+}
+
+/* Reports -Style the tab header bar */
+.centeredTabs .sapMITBHead {
+  display: flex;
+  justify-content: center !important;
+  margin-left: 1rem;
+}
+
+/* Style each tab item */
+.centeredTabs .sapMITBHead .sapMITBTab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ReportsHead {
+  font-size: large;
+  margin-left: 1rem;
+  margin-top: 1rem;
+}
+
+/* Employee settings  */
+.MainContainer {
+  display: flex;
+  justify-content: center !important;
+  width: 90%;
+}
+
+/* employee project */
+.Description,
+.deadline-card,
+.Team-list,
+.responsive-table {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  min-width: 300px;
+  /* fix width like in first design */
+  min-height: 100px;
+}
+
+.deadline-card {
+  font-size: large;
+  background-color: #244fa4;
+  /* color:#f2f2f2 !important; */
+}
+
+.deadline-card .sapMText {
+  color: #f2f2f2 !important;
+}
+
+.Team-list {
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+.responsive-project {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.notofication{
+   background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  width:60% !important;
+  display:flex;
+  justify-content: center !important;
+  margin-left: 12% !important;
+  margin-top: 2rem!important;
+  /* fix width like in first design */
+}
+.notofication:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.sapMBtn.notificationBell[data-badge]:after {
+    content: attr(data-badge);
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: red;
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    padding: 2px 5px;
+    min-width: 14px;
+    text-align: center;
+}
+
+.sapMBtn.notificationBell[data-badge=""]:after {
+    display: none; /* hide badge if no unread */
+}
+/* 📱 Mobile (<600px) → stack */
+@media screen and (max-width: 600px) {
+  .responsive-project {
+    flex-direction: column !important; /* stack left + right */
+    align-items: stretch !important;
+  }
+
+  .responsive-project > .sapMFlexItem {
+    width: 100% !important;
+    margin: 0 0 1rem 0 !important;
+  }
+
+  /* Make both deadline + chart stretch full width */
+  .deadline-card,
+  #statusChartBox {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #statusChartDiv {
+    width: 100% !important;
+    height: 200px !important; /* keep visible height */
+  }
+}

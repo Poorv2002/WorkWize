@@ -1,0 +1,34 @@
+<mvc:View 
+xmlns:mvc='sap.ui.core.mvc'
+xmlns:tnt='sap.tnt'
+xmlns:core='sap.ui.core'
+controllerName='sap.employeeapp.controller.Main'
+xmlns="sap.m">
+
+<tnt:ToolPage id="topnav"  class="customSidebar customHeader customContent">
+    <tnt:header>
+        <tnt:ToolHeader>
+            <Button icon="sap-icon://menu2" press="onNavBar"/>
+             <Avatar src="images/image copy 2.png" displaySize="S" displayShape="Circle" initials="A" class="headerProfile"/>
+            <Text text="Admin" class="sapUiTinyMarginBegin"/>
+          </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+        <tnt:SideNavigation itemSelect=".onItemSelect">
+          <tnt:NavigationList>
+            <tnt:NavigationListItem text="Dashboard" icon="sap-icon://home" key="Dashboard"/>
+            <tnt:NavigationListItem text="Employee Management" icon="sap-icon://employee" key="EmployeeManagement"/>
+            <tnt:NavigationListItem text="Leave Tracker" icon="sap-icon://calendar" key="LeaveApproval"/>
+            <tnt:NavigationListItem text="Customer Projects" icon="sap-icon://group" key="CustomerProjects" />
+            <tnt:NavigationListItem text="TimeSheets Approval" icon="sap-icon://timesheet" key="Timesheet"/>
+            <tnt:NavigationListItem text="Reports/Charts" icon="sap-icon://manager-insight" key="AdminReports" />
+            <tnt:NavigationListItem text="Settings" icon="sap-icon://action-settings" key="AdminProfile"/>
+             <tnt:NavigationListItem text="LogOut" icon="sap-icon://log" key="logout" />
+          </tnt:NavigationList>
+        </tnt:SideNavigation>
+      </tnt:sideContent>
+      <tnt:mainContents>
+        <NavContainer id="mainPages"/>
+      </tnt:mainContents>
+</tnt:ToolPage>
+</mvc:View>

@@ -1,0 +1,65 @@
+<mvc:View 
+xmlns:mvc='sap.ui.core.mvc'
+xmlns:tnt='sap.tnt'
+xmlns:core='sap.ui.core'
+controllerName='sap.employeeapp.controller.Employee.EmployeeMain'
+xmlns="sap.m"
+id="EmployeeMainView">
+
+<tnt:ToolPage id="nav"  class="customSidebar customHeader customContent">
+    <tnt:header>
+        <tnt:ToolHeader>
+
+           <HBox justifyContent="Start" alignItems="Center">
+              <Button
+                icon="sap-icon://menu2"
+               type="Transparent"
+               press=".onNavBar"
+               tooltip="Toggle Menu" />
+            <Avatar src="images/image.png" displaySize="S" displayShape="Circle" initials="A" class="headerProfile"/>
+            <Text text="{Employee>/employee/name}" class="sapUiTinyMarginBegin"/>
+          </HBox>
+            <HBox justifyContent="End" alignItems="Center" width="100%">
+               <!-- <Button icon="sap-icon://bell" class="sapUiSmallMarginEnd" press="onNotify" /> -->
+                     <!-- <Button
+                         id="notifyBell"
+                         icon="sap-icon://bell"
+                          type="Transparent"
+                         press=".onNotify"
+                           badge="{path: 'notification>/Notification', formatter: '.formatter.unreadCount'}"
+                    /> -->
+                 <Button 
+				        	id="BadgedButton"
+				         	class="sapUiTinyMarginBeginEnd"
+				         	icon="sap-icon://bell"
+                   press=".onNotify"
+				          >
+				         	<customData>
+					      	<BadgeCustomData
+						      	key="badge"
+						       	value="{path: 'notification>/Notification', formatter: '.formatter.unreadCount'}" />
+					        </customData>
+				        </Button>
+             </HBox>
+          </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+        <tnt:SideNavigation itemSelect=".onItemSelect">
+          <tnt:NavigationList>
+            <tnt:NavigationListItem text="Dashboard" icon="sap-icon://home" key="EmployeeDashboard"/>
+            <tnt:NavigationListItem text="People" icon="sap-icon://employee" key="People"/>
+            <tnt:NavigationListItem text="Project" icon="sap-icon://calendar" key="EmployeeProject"/>
+            <tnt:NavigationListItem text="Timesheet" icon="sap-icon://group" key="EmployeeTimesheet" />
+            <tnt:NavigationListItem text="Leave Request" icon="sap-icon://clinical-task-tracker" key="LeaveRequest"/>
+            <tnt:NavigationListItem text="Reports/Charts" icon="sap-icon://manager-insight" key="EmployeeReports" />
+            <tnt:NavigationListItem text="Settings" icon="sap-icon://action-settings" key="EmployeeSettings"/>
+            <tnt:NavigationListItem text="LogOut" icon="sap-icon://log" key="logout" />
+          </tnt:NavigationList>
+        </tnt:SideNavigation>
+      </tnt:sideContent>
+      <tnt:mainContents>
+           <!-- <App id="Pages"/> -->
+           <NavContainer id="Pages"/>
+      </tnt:mainContents>
+</tnt:ToolPage>
+</mvc:View>

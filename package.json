@@ -1,0 +1,19 @@
+{
+  "name": "employeeapp",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@sap/ux-ui5-tooling": "1.0.0",
+    "@ui5/cli": "4.0.22",
+    "firebase": "9.22.0",
+    "jspdf": "^3.0.1"
+  },
+  "devDependencies": {
+    "ui5-middleware-simpleproxy": "^3.4.3"
+  },
+  "scripts": {
+    "start": "ui5 serve --open",
+    "build": "ui5 build --all",
+    "deploy": "echo 'Add deployment logic here if needed'"
+  }
+}

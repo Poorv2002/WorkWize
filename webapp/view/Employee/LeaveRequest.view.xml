@@ -1,0 +1,133 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Employee.LeaveRequest"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:form="sap.ui.layout.form">
+<Page showHeader="false" class="sapUiResponsiveContentPadding">
+  <VBox class="sapUiContentPadding">
+
+    <!-- Leave Request Header -->
+    <VBox class="LeaveHeadingSec">
+    <Title text="Leave Request" level="H1" class="LeaveHeadingSec" />
+    <Text text="Submit a new leave request for approval" />
+    </VBox>
+    <!-- Leave Balance Overview -->
+    <Title text="Leave Balance Overview" level="H2" class="sapUiSmallMarginTop" />
+    <HBox justifyContent="SpaceAround" class="sapUiSmallMarginTop">
+
+      <VBox class="sapUiSmallMargin">
+        <Text text="{LeaveModel>/AnnualLeave}" class="sapUiTinyMargin" id="annualLeave" />
+        <Text text="Annual Leave" />
+        <ObjectStatus text="AVAILABLE" state="Success" />
+      </VBox>
+
+      <VBox class="sapUiSmallMargin">
+        <Text text="{LeaveModel>/SickLeave}" class="sapUiTinyMargin" id="sickLeave" />
+        <Text text="Sick Leave" />
+        <ObjectStatus text="AVAILABLE" state="Success" />
+      </VBox>
+
+      <VBox class="sapUiSmallMargin">
+        <Text text="{LeaveModel>/PersonalLeave}" class="sapUiTinyMargin" id="casualLeave" />
+        <Text text="Personal Leave" />
+        <ObjectStatus text="AVAILABLE" state="Success" />
+      </VBox>
+
+    </HBox>
+
+
+    <!-- ✅ Fix: Panel wrapping the SimpleForm -->
+      <Panel headerText="Leave Request Details" width="80%" class="sapUiMediumMargin leaveReq" id="fetchForm" >
+        <form:Form editable="true" width="100%" >
+          <form:layout>
+            <form:ResponsiveGridLayout 
+              labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12"
+              columnsXL="2" columnsL="2" columnsM="1" />
+          </form:layout>
+          
+          <form:formContainers>
+            <form:FormContainer>
+              <form:formElements>
+                <!-- Row 1 -->
+                <form:FormElement label="Employee ID *">
+                  <form:fields>
+                    <Input  width="100%" id="employeeid"/>
+                  </form:fields>
+                </form:FormElement>
+                
+                <form:FormElement label="Employee Name *">
+                  <form:fields>
+                    <Input  width="100%" id="employeeName"/>
+                  </form:fields>
+                </form:FormElement>
+                
+                <!-- Row 2 -->
+                <form:FormElement label="Department *">
+                  <form:fields>
+                    <!-- <Select    items="{Employees>/employee}"  selectedKey="{Employees>team}" width="100%">
+                      <core:Item key="{Employees>team}" text="{Employees>team}"/>
+                    </Select>  -->
+                      <ComboBox id="dept"
+         width="100%" placeholder="Select Department" change="fetchDepartment"  selectedKey="All" items="{
+          path:'Employees>/employee'
+        }">
+          <items>
+            <core:Item key="{Employees>id}" text="{Employees>team}"/>
+          </items>
+        </ComboBox>
+                   <!-- Input field -->
+                  </form:fields>
+                </form:FormElement>
+                
+                <form:FormElement label="Line Manager *">
+                  <form:fields>
+                    <Input value="{LeaveForm>/LineManager}" width="100%" id="manager"/>
+                  </form:fields>
+                </form:FormElement>
+                    <!-- Row 3 -->
+            <form:FormElement label="Leave Type *">
+              <Select selectedKey="{LeaveForm>/LeaveType}" id="type">
+                <core:Item key="Annual" text="Annual Leave" />
+                <core:Item key="Sick" text="Sick Leave" />
+                <core:Item key="Personal" text="Personal Leave" />
+              </Select>
+            </form:FormElement>
+                 <!-- Row 4 -->
+                <form:FormElement label="Start Date *">
+                  <form:fields>
+                    <DatePicker width="100%" id="startdate"/>
+                  </form:fields>
+                </form:FormElement>
+                
+                <form:FormElement label="End Date *">
+                  <form:fields>
+                    <DatePicker  width="100%" id="enddate"/>
+                  </form:fields>
+                </form:FormElement>
+                 <!-- Full width row for text area -->
+                <form:FormElement label="Business Justification *">
+                  <form:fields>
+                    <TextArea  width="100%" rows="4" growing="true" id="message"/>
+                  </form:fields>
+                </form:FormElement>
+                
+              
+              </form:formElements>
+            </form:FormContainer>
+          </form:formContainers>
+        </form:Form>
+         <VBox class="Leavesubmit" >
+    <Button
+      text="Submit Request"
+      press="onSubmit"
+      class="sapUiSmallMarginTop" />
+    </VBox>
+      </Panel>
+
+
+    <!-- Submit Button -->
+
+  </VBox>
+  </Page>
+</mvc:View>

@@ -1,0 +1,75 @@
+{
+    "Employees": [
+      {
+        "Id": "E1001",
+        "Name": "John Smith",
+        "Status": "Present",
+        "Department": "HR",
+        "PhoneNumber": "123-456-7890"
+      },
+      {
+        "Id": "E1002",
+        "Name": "Emily Johnson",
+        "Status": "On Leave",
+        "Department": "Finance",
+        "PhoneNumber": "234-567-8901"
+      },
+      {
+        "Id": "E1003",
+        "Name": "Michael Chen",
+        "Status": "Present",
+        "Department": "IT",
+        "PhoneNumber": "345-678-9012"
+      },
+      {
+        "Id": "E1004",
+        "Name": "Sarah Williams",
+        "Status": "Present",
+        "Department": "Marketing",
+        "PhoneNumber": "456-789-0123"
+      },
+      {
+        "Id": "E1005",
+        "Name": "David Brown",
+        "Status": "On Leave",
+        "Department": "Sales",
+        "PhoneNumber": "567-890-1234"
+      },
+      {
+        "Id": "E1006",
+        "Name": "Priya Patel",
+        "Status": "Present",
+        "Department": "Support",
+        "PhoneNumber": "678-901-2345"
+      },
+      {
+        "Id": "E1007",
+        "Name": "James Wilson",
+        "Status": "On Leave",
+        "Department": "Engineering",
+        "PhoneNumber": "789-012-3456"
+      },
+      {
+        "Id": "E1008",
+        "Name": "Lisa Taylor",
+        "Status": "Present",
+        "Department": "R&D",
+        "PhoneNumber": "890-123-4567"
+      },
+      {
+        "Id": "E1009",
+        "Name": "Robert Garcia",
+        "Status": "On Leave",
+        "Department": "Logistics",
+        "PhoneNumber": "901-234-5678"
+      },
+      {
+        "Id": "E1010",
+        "Name": "Aisha Khan",
+        "Status": "Present",
+        "Department": "Legal",
+        "PhoneNumber": "012-345-6789"
+      }
+    ],
+    "selectedEmployee": {}
+  }

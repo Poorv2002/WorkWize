@@ -1,0 +1,150 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+ <Page showHeader="false" backgroundDesign="Solid">
+
+  <VBox class="sapUiContentPadding">
+
+    <!-- Dashboard Header -->
+    <Title text="Admin Dashboard" level="H1" class="sapUiSmallMarginBottom title" />
+
+    <!-- === SUMMARY CARDS === -->
+    <VBox>
+      <HBox justifyContent="SpaceAround" class="sapUiSmallMarginBottom mainCard">
+        <VBox>
+          <GenericTile header="Total Employees" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{dashboard>/totalEmployees}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="Projects Delivered" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{dashboard>/projectsDelivered}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="Leave Count" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{dashboard>/leaveCount}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+        <VBox>
+          <GenericTile header="New Release" frameType="OneByOne" class="leaveCard">
+            <TileContent>
+              <NumericContent value="{dashboard>/newProductReleases}" />
+            </TileContent>
+          </GenericTile>
+        </VBox>
+      </HBox>
+    </VBox>
+
+    <!-- === CHARTS === -->
+    <HBox justifyContent="SpaceAround" alignItems="Center" class="mainFrame" >
+      <!-- Employee Performance (Column) -->
+      <VBox class="sapUiSmallMargin">
+        <viz:VizFrame id="employeePerformanceChart"    vizType="column" class="chartFrame">
+          <viz:dataset>
+            <viz.data:FlattenedDataset data="{performance>/Performance}">
+              <viz.data:dimensions>
+                <viz.data:DimensionDefinition name="Employee" value="{performance>name}" />
+              </viz.data:dimensions>
+              <viz.data:measures>
+                <viz.data:MeasureDefinition name="Score" value="{performance>score}" />
+              </viz.data:measures>
+            </viz.data:FlattenedDataset>
+          </viz:dataset>
+          <viz:feeds>
+            <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Employee"/>
+            <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Score"/>
+          </viz:feeds>
+        </viz:VizFrame>
+      </VBox>
+
+      <!-- Product Delivery (Pie) -->
+      <VBox class="sapUiSmallMarginEnd ">
+        <viz:VizFrame id="deliveryChart" vizType="pie" class="chartFrame">
+          <viz:dataset>
+            <viz.data:FlattenedDataset data="{delivery>/Delivery}">
+              <viz.data:dimensions>
+                <viz.data:DimensionDefinition name="Status" value="{delivery>status}" />
+              </viz.data:dimensions>
+              <viz.data:measures>
+                <viz.data:MeasureDefinition name="Count" value="{delivery>count}" />
+              </viz.data:measures>
+            </viz.data:FlattenedDataset>
+          </viz:dataset>
+          <viz:feeds>
+            <viz.feeds:FeedItem uid="color" type="Dimension" values="Status"/>
+            <viz.feeds:FeedItem uid="size" type="Measure" values="Count"/>
+          </viz:feeds>
+          <!-- Chart title -->
+           
+        </viz:VizFrame>
+      </VBox>
+    </HBox>
+
+    <!-- === RECENT ACTIVITIES & UPCOMING LEAVES === -->
+    <HBox class="sapUiSmallMarginTop main"  >
+
+      <!-- Recent Activities -->
+      <VBox >
+        <Title text="Recent activities" level="H3" class="sectionTitle"/>
+        <Table items="{activities>/Activities}" class="styledTable">
+          <columns>
+            <Column><Text text="Employee" /></Column>
+            <Column><Text text="Action" /></Column>
+            <Column><Text text="Date" /></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <Text text="{activities>name}" />
+              <Text text="{activities>action}" />
+              <Text text="{activities>time}" />
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+      <!-- Upcoming Leaves -->
+      <VBox  justifyContent="End" class="secondTab">
+        <Title text="Pending Leaves" level="H3" class="sectionTitle"/>
+        <Table items="{leaveRequests>/LeaveRequests}" class="styledTable">
+          <columns>
+            <Column><Text text="Employee" /></Column>
+            <Column><Text text="Date" /></Column>
+            <Column><Text text="Type" /></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <Text text="{leaveRequests>name}" />
+              <Text text="{leaveRequests>submittedAt}" />
+              <ObjectStatus text="{leaveRequests>type}"
+                            state="{path:'leaveRequests>type', formatter:'.formatter.leaveValue'}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </HBox>
+  </VBox>
+  <!-- Footer -->
+  <Bar class="footerBar">
+    <contentMiddle>
+      <Text text="CAPITA" />
+    </contentMiddle>
+    <contentRight>
+      <Text text="Version: 1.0.0.11" />
+    </contentRight>
+  </Bar>
+
+ </Page>
+</mvc:View>
+

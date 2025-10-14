@@ -1,0 +1,77 @@
+<mvc:View
+  controllerName="sap.employeeapp.controller.ProjectTracking"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <ScrollContainer height="100%" vertical="true">
+    <VBox class="sapUiMediumMargin">
+
+      <Title text="Team and Project Tracking" level="H2" class="sapUiTinyMarginBottom" />
+
+      <!-- ✅ Use List with CustomListItem instead of VBox binding -->
+      <List
+        growingThreshold="20"
+        items="{Team>/teams}"
+        growing="true"
+        noDataText="No teams found.">
+
+        <items>
+          <CustomListItem>
+            <VBox class="sapUiSmallMarginBottom">
+
+              <Panel
+                headerText="{Team>team}"
+                backgroundDesign="Translucent"
+                expandable="false">
+
+                <HBox justifyContent="SpaceBetween" alignItems="Start">
+
+                  <!-- Current Projects -->
+                  <VBox>
+                    <Text text="Current Projects" class="sapUiSmallMarginBottom sapUiTinyMarginTop" />
+                    <List  items="{path: 'Team>currentProjects' , templateShareable:true}">
+                      <items>
+                      <StandardListItem title="{Team>}"/>
+                      </items>
+                    </List>
+                  </VBox>
+
+                  <!-- Pending Projects -->
+                  <VBox>
+                    <Text text="Pending Projects" class="sapUiSmallMarginBottom sapUiTinyMarginTop" />
+                    <List  items="{path: 'Team>pendingProjects' , templateShareable:true}">
+                      <items>
+                        <StandardListItem title="{Team>}" />
+                      </items>
+                    </List>
+                  </VBox>
+
+                  <!-- Completed Projects -->
+                  <VBox>
+                    <Text text="Completed Projects" class="sapUiSmallMarginBottom sapUiTinyMarginTop" />
+                    <List items="{path: 'Team>completedProjects' , templateShareable:true}">
+                      <items>
+                        <StandardListItem title="{Team>}" />
+                      </items>
+                    </List>
+                  </VBox>
+
+                  <!-- Next Deliverable -->
+                  <VBox>
+                    <Text text="Next Deliverable" class="sapUiSmallMarginBottom sapUiTinyMarginTop" />
+                    <Text text="{Team>nextDeliverable}" class="sapUiSmallMarginTop" />
+                    <Button text="Assign Project" press=".onAssignProject" class="sapUiTinyMarginTop" />
+                  </VBox>
+
+                </HBox>
+              </Panel>
+
+            </VBox>
+          </CustomListItem>
+        </items>
+
+      </List>
+
+    </VBox>
+  </ScrollContainer>
+</mvc:View>
