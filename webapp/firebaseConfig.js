@@ -8,13 +8,13 @@ sap.ui.define([], function () {
 
   // Firebase configuration
   const firebaseConfig = {
-    apiKey: "AIzaSyCNQxSkjZD-Pqy-xPsP-BEhaKJ3eGjZpHk",
-    authDomain: "employeeapp-d5387.firebaseapp.com",
-    projectId: "employeeapp-d5387",
-    storageBucket: "employeeapp-d5387.appspot.com",
-    messagingSenderId: "52526224411",
-    appId: "1:52526224411:web:543fa0d19bfb63d23e94be",
-    measurementId: "G-3P6BNPP2QM"
+    apiKey: "Your_api_key",
+    authDomain: "your_authdomain",
+    projectId: "your_projectId",
+    storageBucket: "your_storageBucket",
+    messagingSenderId: "your_messagingSenderid",
+    appId: "your_appid",
+    measurementId: "your_measurementId"
   };
 
   // Initialize Firebase only once

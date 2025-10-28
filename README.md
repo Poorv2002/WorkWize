@@ -83,5 +83,7 @@ npm run lint
 (Again, when using yarn, do `yarn lint` instead.)
 
 ## License
+## 📝 License
+This project is licensed under the *Apache License 2.0* — see the [LICENSE](./LICENSE) file for details.
 
-This project is licensed under the Apache Software License, version 2.0 except as noted otherwise in the [LICENSE](LICENSE) file.
+© 2025 Poorvashri B — All rights reserved.
